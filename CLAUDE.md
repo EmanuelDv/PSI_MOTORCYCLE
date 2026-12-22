@@ -64,4 +64,4 @@ Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supa
 
 - Una fase a la vez (CONTEXTO.md, sección 11). Cada fase termina con sus pruebas en verde y un resumen para Emanuel.
 - Código, nombres y textos de la interfaz en español.
-- Fases terminadas: **1** (Django y `reglas.py`) y **2** (catálogo en PostgreSQL local). Sigue la **3** (API).
+- Fases terminadas: **1** (Django y `reglas.py`), **2** (catálogo en PostgreSQL local) y **3** (API). Sigue la **4** (pantallas en React).
