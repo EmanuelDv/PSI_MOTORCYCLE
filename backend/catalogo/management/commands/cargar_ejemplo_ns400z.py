@@ -9,12 +9,13 @@ from catalogo.models import (
     LineaLlanta, LineaMoto, MarcaLlanta, MarcaMoto, MedidaLlanta, ReferenciaLlanta, UsoLlanta, VersionMoto,
 )
 
-USOS = [  # codigo, nombre, ajuste delantera, ajuste trasera, exige llanta apta para tierra
-    ("urbano", "Urbano", 0, 0, False),
-    ("deportivo", "Deportivo", 0, 0, False),
-    ("mixto", "Mixto (urbano y deportivo)", 0, 0, False),
-    ("offroad", "Offroad", -2, -3, True),
-    ("circuito", "Circuito", -1, -1, False),
+USOS = [  # codigo, nombre, ajuste delantera, ajuste trasera, exige llanta apta para tierra, activo
+    ("urbano", "Urbano", 0, 0, False, True),
+    ("deportivo", "Deportivo", 0, 0, False, True),
+    ("mixto", "Mixto (urbano y deportivo)", 0, 0, False, True),
+    # Inactivos hasta que un técnico de llantas valide S6 y S7 y su nombre quede en validado_por (sección 11).
+    ("offroad", "Offroad", -2, -3, True, False),
+    ("circuito", "Circuito", -1, -1, False, False),
 ]
 # marca, línea, [(posición, medida, construcción, carga, velocidad, código)]
 LLANTAS = [
@@ -42,10 +43,10 @@ class Command(BaseCommand):
     def handle(self, **options):
         medidas = {c: MedidaLlanta.objects.get_or_create(codigo=c)[0] for c in ("110/70-17", "140/70-17", "150/60-17")}
 
-        for orden, (codigo, name, delantera, trasera, tierra) in enumerate(USOS, start=1):
+        for orden, (codigo, name, delantera, trasera, tierra, activo) in enumerate(USOS, start=1):
             UsoLlanta.objects.get_or_create(codigo=codigo, defaults={
                 "name": name, "orden": orden, "ajuste_delantera_psi": delantera,
-                "ajuste_trasera_psi": trasera, "exige_apta_tierra": tierra,
+                "ajuste_trasera_psi": trasera, "exige_apta_tierra": tierra, "is_active": activo,
             })
 
         bajaj, _ = MarcaMoto.objects.get_or_create(name="Bajaj")

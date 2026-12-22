@@ -270,7 +270,13 @@ class UsoLlanta(Base):
             models.CheckConstraint(
                 condition=Q(ajuste_delantera_psi__range=(-5, 0), ajuste_trasera_psi__range=(-5, 0)),
                 name="usos_llantas_ajuste_ck",
-            )
+            ),
+            # Sección 11: un uso con ajuste (offroad, circuito) queda inactivo hasta que un técnico lo valide.
+            models.CheckConstraint(
+                condition=Q(is_active=False) | Q(ajuste_delantera_psi=0, ajuste_trasera_psi=0) | ~Q(validado_por=""),
+                name="usos_llantas_validado_ck",
+                violation_error_message="Para activar un uso con ajuste, escribe en «validado por» el técnico que lo validó.",
+            ),
         ]
 
     def __str__(self):

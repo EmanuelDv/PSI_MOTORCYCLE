@@ -1,0 +1,26 @@
+# Blueprint de Render para la API de Django (docs/DESPLIEGUE.md).
+# Los secretos (DATABASE_URL, CORS_ALLOWED_ORIGINS) se escriben en el panel de Render, nunca aquí.
+services:
+  - type: web
+    name: psi-motos-api
+    runtime: python
+    region: virginia # cerca de Supabase us-east-1 y de Colombia
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    # migrate y asegurar_rls en cada despliegue (sección 5.5). El plan gratuito no tiene preDeployCommand.
+    startCommand: python manage.py migrate --noinput && python manage.py asegurar_rls && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /api/usos/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: CALCULO_PSI_LIMITE
+        value: 30/minute

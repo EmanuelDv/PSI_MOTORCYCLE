@@ -25,6 +25,8 @@ class Base(APITestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("cargar_ejemplo_ns400z", stdout=StringIO())
+        # El ejemplo deja offroad y circuito inactivos hasta que un técnico los valide; aquí se prueban activos.
+        UsoLlanta.objects.filter(codigo__in=["offroad", "circuito"]).update(validado_por="Técnico de prueba", is_active=True)
         cls.ns400z = VersionMoto.objects.get(anio_desde=2026)
         cls.ns400z_2025 = VersionMoto.objects.get(anio_desde=2025)
         cls.rosso = (ref("3978500"), ref("3979100"))

@@ -260,11 +260,60 @@ test('validación de pesos, interruptor apagado y cambiar desde el resultado', a
   await expect(page.locator('main')).toContainText('no son de la misma marca y línea')
   await page.getByRole('button', { name: 'Cambiar uso' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uso')
-  await page.getByRole('radio', { name: 'Circuito', exact: true }).check()
+  await page.getByRole('radio', { name: 'Deportivo', exact: true }).check()
   await page.getByRole('button', { name: 'Continuar' }).click()
   // Vuelve directo al resultado y recalcula.
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tu PSI ideal')
+  await expect(page.locator('main .resumen-fila', { hasText: 'Uso' })).toContainText('Deportivo')
+  await expect(page.locator('.psi-valor')).toHaveText(['29', '32'])
+})
+
+test('offroad y circuito están inactivos hasta que un técnico los valide', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#moto-marca').selectOption({ label: 'Bajaj' })
+  await page.locator('#moto-linea').selectOption({ label: 'Pulsar NS400Z' })
+  await page.locator('#moto-anio').selectOption({ label: '2026' })
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await page.locator('#delantera-marca').selectOption({ label: 'Michelin' })
+  await page.locator('#delantera-linea').selectOption({ label: 'Road 6' })
+  await page.getByRole('button', { name: 'Copiar de la delantera' }).click()
+  await expect(page.locator('#trasera-referencia')).not.toHaveValue('')
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await expect(page.getByRole('radio')).toHaveCount(3)
+  await expect(page.getByRole('radio', { name: 'Circuito', exact: true })).toHaveCount(0)
+})
+
+test('con circuito validado se muestran «En pista» y «En calle» (API simulada)', async ({ page }) => {
+  // Simula la API como quedará cuando el técnico valide circuito; la regla en sí se prueba en Django.
+  await page.route('**/api/usos/', (ruta) =>
+    ruta.fulfill({ json: [{ codigo: 'urbano', name: 'Urbano', exige_apta_tierra: false }, { codigo: 'circuito', name: 'Circuito', exige_apta_tierra: false }] }),
+  )
+  await page.route('**/api/calculo-psi/', (ruta) =>
+    ruta.fulfill({
+      json: {
+        tipo: 'ideal', calle: { delantera: 29, trasera: 32 }, temporal: { delantera: 28, trasera: 31 },
+        carga_kg: '80', carga_maxima_kg: '150.0', exceso_kg: '0',
+        avisos: ['medir_en_frio', 'confirmar_con_manual', 'revisar_flanco'], motivo: null,
+      },
+    }),
+  )
+  await page.goto('/')
+  await page.locator('#moto-marca').selectOption({ label: 'Bajaj' })
+  await page.locator('#moto-linea').selectOption({ label: 'Pulsar NS400Z' })
+  await page.locator('#moto-anio').selectOption({ label: '2026' })
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await page.locator('#delantera-marca').selectOption({ label: 'Michelin' })
+  await page.locator('#delantera-linea').selectOption({ label: 'Road 6' })
+  await page.getByRole('button', { name: 'Copiar de la delantera' }).click()
+  await expect(page.locator('#trasera-referencia')).not.toHaveValue('')
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await page.getByRole('radio', { name: 'Circuito', exact: true }).check()
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await page.getByLabel('Tu peso').fill('80')
+  await page.getByRole('button', { name: 'Ver mi PSI' }).click()
+
   await expect(page.getByRole('heading', { name: 'En pista' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'En calle' })).toBeVisible()
   await expect(page.locator('.psi-valor')).toHaveText(['28', '31', '29', '32'])
   await expect(page.getByText('Vuelve a esta presión antes de salir a la vía')).toBeVisible()
 })

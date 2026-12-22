@@ -69,3 +69,21 @@ class ReglasDeLaBase(TestCase):
     def test_marca_no_se_repite_por_mayusculas(self):
         with self.assertRaises(IntegrityError), transaction.atomic():
             MarcaMoto.objects.create(name="BAJAJ")
+
+
+class UsosSinValidar(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cargar()
+
+    def test_offroad_y_circuito_llegan_inactivos(self):
+        activos = list(UsoLlanta.objects.filter(is_active=True).order_by("orden").values_list("codigo", flat=True))
+        self.assertEqual(activos, ["urbano", "deportivo", "mixto"])
+
+    def test_la_base_rechaza_activarlos_sin_tecnico(self):
+        with self.assertRaisesMessage(IntegrityError, "usos_llantas_validado_ck"), transaction.atomic():
+            UsoLlanta.objects.filter(codigo="offroad").update(is_active=True)
+
+    def test_con_tecnico_se_pueden_activar(self):
+        UsoLlanta.objects.filter(codigo="circuito").update(is_active=True, validado_por="Técnico de prueba")
+        self.assertTrue(UsoLlanta.objects.get(codigo="circuito").is_active)

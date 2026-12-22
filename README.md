@@ -18,3 +18,16 @@ docker compose up -d --wait   # PostgreSQL 16 local
 .venv/bin/python manage.py test
 .venv/bin/python manage.py runserver
 ```
+
+## Arrancar el frontend
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173 (con Django en el puerto 8000)
+npm run e2e        # pruebas del recorrido en el navegador
+```
+
+## Despliegue
+
+Supabase (base de datos), Render (API) y Vercel (pantallas): ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).

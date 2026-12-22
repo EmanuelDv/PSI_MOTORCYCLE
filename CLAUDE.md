@@ -79,4 +79,5 @@ Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supa
 
 - Una fase a la vez (CONTEXTO.md, sección 11). Cada fase termina con sus pruebas en verde y un resumen para Emanuel.
 - Código, nombres y textos de la interfaz en español.
-- Fases terminadas: 1 a 5. Sigue la **6** (Supabase y despliegue), que necesita el visto bueno de Emanuel.
+- Fases 1 a 5 terminadas; fase 6 preparada (`render.yaml`, `frontend/vercel.json`, `docs/DESPLIEGUE.md`). Falta que Emanuel cree Supabase, Render y Vercel.
+- Despliegue: Supabase + Render (Django) + Vercel (React), aprobado por Emanuel. Offroad y circuito inactivos hasta que un técnico valide (regla `usos_llantas_validado_ck`).
