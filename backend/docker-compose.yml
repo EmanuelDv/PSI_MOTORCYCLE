@@ -1,0 +1,20 @@
+# PostgreSQL 16 local para desarrollo. Supabase llega en la fase 6.
+# Lee POSTGRES_USER, POSTGRES_PASSWORD y POSTGRES_DB de backend/.env.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en backend/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en backend/.env}
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en backend/.env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - psi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  psi_pgdata:

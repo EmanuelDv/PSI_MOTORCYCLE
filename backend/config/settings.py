@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
@@ -31,6 +32,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
+    "catalogo",
     "calculadora",
 ]
 
@@ -63,8 +66,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Fase 1: aún no hay base de datos. En la fase 2 se conecta PostgreSQL con DATABASE_URL.
-DATABASES = {}
+if not os.environ.get("DATABASE_URL"):
+    raise ImproperlyConfigured("Falta DATABASE_URL. Ver backend/.env.example.")
+# Local: PostgreSQL en Docker. Supabase: session pooler con sslmode=require.
+DATABASES = {"default": dj_database_url.config(conn_max_age=60, conn_health_checks=True)}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

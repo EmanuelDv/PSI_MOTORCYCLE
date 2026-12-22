@@ -17,13 +17,15 @@ Desde `backend/`:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # primera vez
-cp .env.example .env                                                  # y llenar DJANGO_SECRET_KEY
-.venv/bin/python manage.py test                                       # todas las pruebas
-.venv/bin/python manage.py test calculadora -v 2                      # pruebas de la regla del PSI
-.venv/bin/python manage.py check
+cp .env.example .env                                                  # llenar claves y DATABASE_URL
+docker compose up -d --wait                                           # PostgreSQL 16 local
+.venv/bin/python manage.py migrate && .venv/bin/python manage.py asegurar_rls   # en cada despliegue
+.venv/bin/python manage.py cargar_ejemplo_ns400z                      # datos de ejemplo, se puede repetir
+.venv/bin/python manage.py test                                       # todas las pruebas (necesita la base)
+.venv/bin/python manage.py test calculadora -v 2                      # solo la regla del PSI
 ```
 
-Desde la fase 2: `makemigrations catalogo`, `migrate` y luego `asegurar_rls` (repetir los dos últimos en cada despliegue). Ejemplo: `cargar_ejemplo_ns400z`.
+Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supabase en la fase 6. Una migración nueva de `catalogo` que use restricciones de exclusión necesita `BtreeGistExtension()` (ya está en `0001_initial`).
 
 ## Decisiones de Emanuel
 
@@ -62,4 +64,4 @@ Desde la fase 2: `makemigrations catalogo`, `migrate` y luego `asegurar_rls` (re
 
 - Una fase a la vez (CONTEXTO.md, sección 11). Cada fase termina con sus pruebas en verde y un resumen para Emanuel.
 - Código, nombres y textos de la interfaz en español.
-- Fase actual: **1 terminada** (repositorio, Django, `reglas.py` y sus 18 pruebas).
+- Fases terminadas: **1** (Django y `reglas.py`) y **2** (catálogo en PostgreSQL local). Sigue la **3** (API).
