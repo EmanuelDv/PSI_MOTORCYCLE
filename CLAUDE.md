@@ -21,6 +21,7 @@ cp .env.example .env                                                  # llenar c
 docker compose up -d --wait                                           # PostgreSQL 16 local
 .venv/bin/python manage.py migrate && .venv/bin/python manage.py asegurar_rls   # en cada despliegue
 .venv/bin/python manage.py cargar_ejemplo_ns400z                      # datos de ejemplo, se puede repetir
+.venv/bin/python manage.py importar_catalogo motos archivo.csv        # revisa; --guardar guarda si no hay errores
 .venv/bin/python manage.py test                                       # todas las pruebas (necesita la base)
 .venv/bin/python manage.py test calculadora -v 2                      # solo la regla del PSI
 ```
@@ -35,6 +36,8 @@ npm run e2e                                      # recorrido a 375, 800 y 1280 p
 ```
 
 Las pruebas del navegador necesitan el ejemplo cargado y `CALCULO_PSI_LIMITE=600/minute` en `backend/.env` (con 30/minute responden 429).
+
+Importar CSV: plantillas en `docs/plantillas/`; también en el administrador (`/admin/catalogo/importar/`). Si una fila falla, no se guarda nada.
 
 Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supabase en la fase 6. Una migración nueva de `catalogo` que use restricciones de exclusión necesita `BtreeGistExtension()` (ya está en `0001_initial`).
 
@@ -76,4 +79,4 @@ Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supa
 
 - Una fase a la vez (CONTEXTO.md, sección 11). Cada fase termina con sus pruebas en verde y un resumen para Emanuel.
 - Código, nombres y textos de la interfaz en español.
-- Fases terminadas: **1** (Django y `reglas.py`), **2** (catálogo), **3** (API) y **4** (pantallas). Sigue la **5** (importador CSV).
+- Fases terminadas: 1 a 5. Sigue la **6** (Supabase y despliegue), que necesita el visto bueno de Emanuel.

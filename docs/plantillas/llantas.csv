@@ -1,0 +1,9 @@
+marca,linea,apta_tierra,posicion,medida,construccion,indice_carga,indice_velocidad,codigo_fabricante,psi_maximo,activa
+Pirelli,Diablo Rosso IV,no,delantera,110/70-17,radial,54,W,3978500,,sí
+Pirelli,Diablo Rosso IV,no,trasera,150/60-17,radial,66,W,3979100,,sí
+Pirelli,Diablo Rosso IV,no,delantera,110/70-17,radial,54,H,4462500,,sí
+Pirelli,Diablo Rosso IV,no,trasera,150/60-17,radial,66,H,4462600,,sí
+Dunlop,Sportmax Q-Lite,no,delantera,110/70-17,,54,H,640175,,sí
+Dunlop,Sportmax Q-Lite,no,trasera,150/60-17,,66,H,640179,,sí
+Michelin,Road 6,no,delantera,110/70-17,radial,54,W,91074,,sí
+Michelin,Road 6,no,trasera,150/60-17,radial,66,W,32230,,sí

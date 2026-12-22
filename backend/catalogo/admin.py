@@ -36,6 +36,7 @@ class LineaMotoAdmin(SinBorrar):
 
 @admin.register(VersionMoto)
 class VersionMotoAdmin(SinBorrar):
+    change_list_template = "admin/catalogo/change_list_importar.html"
     list_display = ("linea", "name", "anio_desde", "anio_hasta", "medida_delantera", "medida_trasera", "carga_maxima_kg", "estado", "is_active")
     list_filter = ("estado", "is_active", "linea__marca")
     search_fields = ("name", "linea__name", "linea__marca__name")
@@ -71,6 +72,7 @@ class LineaLlantaAdmin(SinBorrar):
 
 @admin.register(ReferenciaLlanta)
 class ReferenciaLlantaAdmin(SinBorrar):
+    change_list_template = "admin/catalogo/change_list_importar.html"
     list_display = ("linea", "posicion", "medida", "indice_carga", "indice_velocidad", "construccion", "codigo_fabricante", "psi_maximo", "is_active")
     list_filter = ("is_active", "posicion", "linea__marca", "medida")
     search_fields = ("linea__name", "linea__marca__name", "medida__codigo", "codigo_fabricante")

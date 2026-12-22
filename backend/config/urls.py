@@ -3,6 +3,7 @@ from django.urls import include, path
 
 from calculadora.views import CalculoPsi
 from catalogo import views as catalogo
+from catalogo.admin_importar import importar_catalogo
 
 api = [
     path("motos/marcas/", catalogo.motos_marcas),
@@ -16,6 +17,7 @@ api = [
 ]
 
 urlpatterns = [
+    path("admin/catalogo/importar/", importar_catalogo, name="catalogo_importar"),
     path("admin/", admin.site.urls),
     path("api/", include(api)),
 ]

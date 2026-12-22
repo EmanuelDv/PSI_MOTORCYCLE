@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Inicio</a> › <a href="{% url 'admin:app_list' 'catalogo' %}">Catálogo</a> › Importar CSV</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p>Primero se <strong>revisa</strong> el archivo completo: no se guarda nada. Si no hay errores, aparece el botón <strong>Guardar</strong>.
+     Si alguna fila tiene un error, no se guarda ninguna. Las plantillas están en <code>docs/plantillas/</code> del repositorio.</p>
+
+  {% if informe %}
+    {% if informe.errores %}
+      <ul class="messagelist"><li class="error">{{ informe.resumen }}</li></ul>
+      <table>
+        <thead><tr><th scope="col">Fila</th><th scope="col">Error</th></tr></thead>
+        <tbody>{% for fila, mensaje in informe.errores %}<tr><td>{{ fila }}</td><td>{{ mensaje }}</td></tr>{% endfor %}</tbody>
+      </table>
+    {% elif not informe.guardado %}
+      <ul class="messagelist"><li class="info">{{ informe.resumen }}</li></ul>
+    {% endif %}
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" style="margin-top: 1.5em">
+    {% csrf_token %}
+    {{ formulario.non_field_errors }}
+    {{ formulario.contenido }}
+    <fieldset class="module aligned">
+      <div class="form-row">{{ formulario.tipo.errors }}<label>Tipo:</label> {{ formulario.tipo }}</div>
+      <div class="form-row">{{ formulario.archivo.errors }}<label for="{{ formulario.archivo.id_for_label }}">Archivo:</label> {{ formulario.archivo }}
+        <div class="help">{{ formulario.archivo.help_text }}</div></div>
+    </fieldset>
+    <div class="submit-row">
+      <button type="submit" name="accion" value="revisar" class="button default">Revisar</button>
+      {% if informe and informe.ok and not informe.guardado %}
+        <button type="submit" name="accion" value="guardar" class="button">Guardar</button>
+      {% endif %}
+    </div>
+  </form>
+
+  <h2>Columnas</h2>
+  {% for tipo, lista in columnas.items %}<p><strong>{{ tipo }}</strong>: <code>{{ lista|join:", " }}</code></p>{% endfor %}
+  <p>Celdas vacías = sin dato. Decimales con coma o punto. <code>activa</code> y <code>apta_tierra</code>: sí o no.
+     En motos, <code>notas</code> es obligatoria: de dónde salieron los datos.</p>
+</div>
+{% endblock %}
