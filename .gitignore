@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+db.sqlite3
+
+# Variables de entorno: nunca en el repositorio
+.env
+.env.*
+!.env.example
+
+# Node (fase 4)
+node_modules/
+dist/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
