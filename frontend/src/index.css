@@ -1,0 +1,648 @@
+/* Diseño adaptable (docs/CONTEXTO.md, sección 9.4): primero celular; 768 px tableta; 1024 px computador. */
+
+:root {
+  --fondo: #f5f6f8;
+  --superficie: #ffffff;
+  --tinta: #17202a;
+  --suave: #56606b;
+  --borde: #d5dae0;
+  --acento: #0f766e;
+  --acento-fondo: #e6f4f2;
+  --atencion: #8a4b00;
+  --atencion-borde: #d98a1c;
+  --atencion-fondo: #fff4e0;
+  --critico: #a61b1b;
+  --critico-fondo: #fde8e8;
+  --info: #2a4a6b;
+  --info-fondo: #eaf1f8;
+  --foco: #1d4ed8;
+  --radio: 10px;
+  --alto-control: 48px;
+
+  color: var(--tinta);
+  background: var(--fondo);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+/* ---------- Cabecera y progreso ---------- */
+
+.cabecera {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.cabecera-interior {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.logo svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 2.4;
+}
+
+.progreso {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--suave);
+}
+
+.progreso li {
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.progreso li.hecho {
+  color: var(--acento);
+}
+
+.progreso li.hecho::before {
+  content: '✓ ';
+}
+
+.progreso li.actual {
+  background: var(--acento-fondo);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+/* ---------- Distribución ---------- */
+
+.contenido {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 16px 112px; /* espacio para el botón fijo del celular */
+}
+
+.seleccion {
+  display: none;
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.paso-numero {
+  color: var(--suave);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: -14px;
+}
+
+/* ---------- Campos ---------- */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label,
+legend {
+  font-weight: 600;
+}
+
+select,
+input[type='text'],
+input[type='search'] {
+  width: 100%;
+  min-height: var(--alto-control);
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+select:disabled {
+  color: var(--suave);
+  background: #eef0f3;
+}
+
+.buscador {
+  min-height: 44px;
+}
+
+[aria-invalid='true'] {
+  border: 2px solid var(--critico);
+}
+
+.error {
+  color: var(--critico);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.error::before {
+  content: '⚠ ';
+}
+
+.ayuda {
+  color: var(--suave);
+  font-size: 0.925rem;
+}
+
+.con-unidad {
+  position: relative;
+  max-width: 220px;
+}
+
+.con-unidad input {
+  padding-right: 44px;
+}
+
+.con-unidad span {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--suave);
+}
+
+/* ---------- Opciones (radio) ---------- */
+
+.opciones {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opciones legend {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.opcion span {
+  display: flex;
+  flex-direction: column;
+}
+
+.opcion:has(input:checked) {
+  border: 2px solid var(--acento);
+  background: var(--acento-fondo);
+}
+
+.opcion input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--acento);
+  flex: none;
+}
+
+/* ---------- Interruptor ---------- */
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.interruptor input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.interruptor-pista {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  flex: none;
+  border-radius: 999px;
+  background: #b6bec8;
+  transition: background 0.15s;
+}
+
+.interruptor-pista::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.interruptor input:checked + .interruptor-pista {
+  background: var(--acento);
+}
+
+.interruptor input:checked + .interruptor-pista::after {
+  transform: translateX(20px);
+}
+
+.interruptor input:focus-visible + .interruptor-pista {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+  min-height: var(--alto-control);
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radio);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.boton--principal {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.boton--principal:hover {
+  background: #2c3947;
+}
+
+.boton--secundario {
+  background: var(--superficie);
+  color: var(--tinta);
+  border-color: var(--borde);
+}
+
+.boton--pequeno {
+  min-height: 44px;
+  padding: 8px 14px;
+  align-self: flex-start;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.enlace {
+  background: none;
+  border: 0;
+  padding: 8px 4px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 0.925rem;
+  color: var(--acento);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  flex: none;
+}
+
+/* Celular: botón fijo abajo, a todo el ancho. */
+.acciones {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--superficie);
+  border-top: 1px solid var(--borde);
+}
+
+.acciones .boton--principal {
+  flex: 1;
+}
+
+/* ---------- Avisos ---------- */
+
+.aviso {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  border: 1px solid;
+  border-left-width: 5px;
+}
+
+.aviso-icono {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: 1px;
+}
+
+.aviso--critico {
+  color: var(--critico);
+  background: var(--critico-fondo);
+  border-color: var(--critico);
+}
+
+.aviso--atencion {
+  color: var(--atencion);
+  background: var(--atencion-fondo);
+  border-color: var(--atencion-borde);
+}
+
+.aviso--info {
+  color: var(--info);
+  background: var(--info-fondo);
+  border-color: #9fb5cc;
+}
+
+.aviso p {
+  color: var(--tinta);
+}
+
+.avisos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.error-carga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--critico);
+}
+
+/* ---------- Llantas ---------- */
+
+.ejes {
+  display: grid;
+  gap: 20px;
+}
+
+.bloque-llanta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.bloque-llanta > .ayuda {
+  margin-top: -10px;
+}
+
+.bloque-llanta > .detalle-referencia {
+  margin-top: -8px;
+}
+
+/* ---------- Peso ---------- */
+
+.carga-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.carga-total strong {
+  font-size: 1.25rem;
+}
+
+/* ---------- Resultado ---------- */
+
+.par-psi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.psi-cajas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.psi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 8px;
+  border-radius: var(--radio);
+  border: 1.5px solid var(--acento);
+  background: var(--acento-fondo);
+}
+
+.par-psi--propuesto .psi {
+  border-color: var(--critico);
+  background: var(--critico-fondo);
+}
+
+.par-psi--temporal .psi {
+  border-color: var(--info);
+  background: var(--info-fondo);
+}
+
+.psi-eje {
+  font-weight: 600;
+}
+
+.psi-valor {
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+.psi-unidad {
+  color: var(--suave);
+  font-weight: 600;
+}
+
+.bloque-fallo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.resumen-titulo {
+  margin-top: 8px;
+}
+
+.resumen {
+  margin: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.resumen-fila {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.resumen-fila:last-child {
+  border-bottom: 0;
+}
+
+.resumen dt {
+  font-size: 0.85rem;
+  color: var(--suave);
+  font-weight: 600;
+}
+
+.resumen dd {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.resumen .pendiente {
+  color: var(--suave);
+  font-style: italic;
+}
+
+/* ---------- Tableta: 768 a 1023 px ---------- */
+
+@media (min-width: 768px) {
+  .contenido {
+    max-width: 760px;
+    padding: 32px 24px 48px;
+  }
+
+  .progreso {
+    display: flex;
+  }
+
+  .ejes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .acciones {
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+
+  .acciones .boton--principal {
+    flex: none;
+    min-width: 200px;
+  }
+
+  .psi-valor {
+    font-size: 3.25rem;
+  }
+}
+
+/* ---------- Computador: desde 1024 px ---------- */
+
+@media (min-width: 1024px) {
+  .contenido {
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .seleccion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

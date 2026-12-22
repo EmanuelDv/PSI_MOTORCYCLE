@@ -110,4 +110,4 @@ def llantas_referencias(request):
 
 @api_view(["GET"])
 def usos(request):
-    return Response([{"codigo": u.codigo, "name": u.name} for u in usos_activos()])
+    return Response([{"codigo": u.codigo, "name": u.name, "exige_apta_tierra": u.exige_apta_tierra} for u in usos_activos()])

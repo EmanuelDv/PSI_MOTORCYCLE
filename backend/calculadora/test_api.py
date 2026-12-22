@@ -218,5 +218,6 @@ class Listas(Base):
         self.assertEqual(self.get("motos/lineas/").status_code, 400)
 
     def test_usos_en_orden(self):
-        self.assertEqual([u["codigo"] for u in self.get("usos/").json()],
-                         ["urbano", "deportivo", "mixto", "offroad", "circuito"])
+        usos = self.get("usos/").json()
+        self.assertEqual([u["codigo"] for u in usos], ["urbano", "deportivo", "mixto", "offroad", "circuito"])
+        self.assertEqual([u["codigo"] for u in usos if u["exige_apta_tierra"]], ["offroad"])

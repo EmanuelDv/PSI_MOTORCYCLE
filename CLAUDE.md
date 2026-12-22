@@ -25,6 +25,17 @@ docker compose up -d --wait                                           # PostgreS
 .venv/bin/python manage.py test calculadora -v 2                      # solo la regla del PSI
 ```
 
+Desde `frontend/` (con Django en el puerto 8000; Vite reenvía `/api`):
+
+```bash
+npm install && npx playwright install chromium   # primera vez
+npm run dev                                      # http://localhost:5173
+npm run build && npm run lint                    # tipos, compilación y linter
+npm run e2e                                      # recorrido a 375, 800 y 1280 px, con ratón y teclado
+```
+
+Las pruebas del navegador necesitan el ejemplo cargado y `CALCULO_PSI_LIMITE=600/minute` en `backend/.env` (con 30/minute responden 429).
+
 Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supabase en la fase 6. Una migración nueva de `catalogo` que use restricciones de exclusión necesita `BtreeGistExtension()` (ya está en `0001_initial`).
 
 ## Decisiones de Emanuel
@@ -54,7 +65,8 @@ Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supa
 - `backend/calculadora/reglas.py` es Python puro: no importa Django ni consulta la base. `servicio.py` (fase 3) lee la base y arma `Moto`, `Llanta` y `Uso`.
 - Django es el único dueño de las tablas. No crear ni alterar tablas desde el panel de Supabase.
 - React nunca consulta Supabase: solo habla con Django. React no repite la fórmula.
-- El estado del recorrido vive en memoria, no en `localStorage`.
+- El estado del recorrido vive en memoria, no en `localStorage`. La URL solo lleva el paso (`#/peso`), nunca datos.
+- Textos de la interfaz: `frontend/src/textos.ts` (sección 9.3).
 - Índices de velocidad: nunca compararlos como texto (H > U). Usar `VELOCIDAD_KMH`.
 - Un registro en uso no se borra: se desactiva (`is_active`).
 - Variables de entorno (`DATABASE_URL`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_DEBUG`, `CORS_ALLOWED_ORIGINS`, `VITE_API_URL`) nunca van en el repositorio.
@@ -64,4 +76,4 @@ Base de datos: PostgreSQL local en Docker durante el desarrollo; se migra a Supa
 
 - Una fase a la vez (CONTEXTO.md, sección 11). Cada fase termina con sus pruebas en verde y un resumen para Emanuel.
 - Código, nombres y textos de la interfaz en español.
-- Fases terminadas: **1** (Django y `reglas.py`), **2** (catálogo en PostgreSQL local) y **3** (API). Sigue la **4** (pantallas en React).
+- Fases terminadas: **1** (Django y `reglas.py`), **2** (catálogo), **3** (API) y **4** (pantallas). Sigue la **5** (importador CSV).
